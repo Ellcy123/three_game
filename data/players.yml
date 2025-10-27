@@ -1,0 +1,17 @@
+# 玩家初始数据配置
+
+players:
+  - id: 1
+    role: cat
+    defaultName: 小猫
+    maxHp: 8
+
+  - id: 2
+    role: dog
+    defaultName: 小狗
+    maxHp: 8
+
+  - id: 3
+    role: turtle
+    defaultName: 小龟
+    maxHp: 8

@@ -1,0 +1,60 @@
+# 第一关：密室
+# 这是配置文件模板，完整配置将在Phase 3创建
+
+scene:
+  name: 密室
+  description: |
+    你们醒来发现自己被困在一个密室中...
+    猫被困在行李箱内，狗被困在小房间的囚笼中，只有龟是自由的。
+    你们必须互相配合，找到逃出这个密室的方法。
+
+  # 玩家初始状态
+  players:
+    - id: 1
+      status: trapped
+      trapLocation: luggage
+    - id: 2
+      status: trapped
+      trapLocation: cage
+    - id: 3
+      status: free
+
+  # 初始道具（玩家开始时拥有的）
+  initialItems: []
+
+  # 初始解锁区域
+  unlockedAreas:
+    - main_room
+
+# 道具组合配置
+combinations:
+  # 示例：龟+行李箱（触发密码输入）
+  - id: turtle_luggage
+    items: [turtle, luggage]
+    conditions:
+      - type: playerStatus
+        target: "1"
+        value: trapped
+    effects:
+      - type: display_text
+        text: |
+          龟走到行李箱前，发现上面有一个密码锁，
+          显示屏上写着：请输入3位数字密码
+      - type: trigger_ui
+        target: password_input_luggage
+    isOneTime: true
+    isKey: true
+    priority: 10
+
+  # TODO: 添加其余59个道具组合
+  # 参考 docs/level-01.md 完整列表
+
+# 密码配置
+passwords:
+  luggage: "000"
+  door: "ECHO"
+
+# 通关条件
+completion:
+  type: collect_letters
+  required: [C, E, H, O]
