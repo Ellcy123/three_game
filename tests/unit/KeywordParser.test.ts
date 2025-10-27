@@ -7,17 +7,45 @@ describe('KeywordParser', () => {
   let mockCombinations: ItemCombination[];
 
   beforeEach(() => {
+    // 完整的同义词映射（基于level-01.md）
     mockSynonyms = {
-      cat: ['猫', '玩家1', '角色1', '猫咪'],
-      dog: ['狗', '玩家2', '角色2', '狗狗'],
-      turtle: ['龟', '玩家3', '角色3', '乌龟'],
+      cat: ['猫', '玩家1', '角色1', '猫咪', '小猫'],
+      dog: ['狗', '玩家2', '角色2', '狗狗', '小狗'],
+      turtle: ['龟', '玩家3', '角色3', '乌龟', '小龟'],
       luggage: ['行李箱', '箱子'],
+      pond: ['水潭', '池子'],
+      wardrobe: ['衣柜', '柜子'],
+      cage: ['囚笼', '笼子', '铁笼'],
+      key: ['钥匙'],
+      box: ['木盒', '盒子'],
+      monitor: ['显示器', '屏幕'],
+      computer: ['电脑', '计算机'],
+      vase: ['花瓶'],
+      door: ['大门', '门'],
     };
 
     mockCombinations = [
       {
         id: 'cat_luggage',
         items: ['cat', 'luggage'],
+        conditions: [],
+        effects: [],
+        isOneTime: true,
+        isKey: true,
+        priority: 10,
+      },
+      {
+        id: 'turtle_pond',
+        items: ['turtle', 'pond'],
+        conditions: [],
+        effects: [],
+        isOneTime: false,
+        isKey: true,
+        priority: 10,
+      },
+      {
+        id: 'dog_box',
+        items: ['dog', 'box'],
         conditions: [],
         effects: [],
         isOneTime: true,
